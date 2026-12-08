@@ -38,13 +38,8 @@ export const loginPageSchema = z.looseObject({
 });
 export type LoginPageProps = z.infer<typeof loginPageSchema>;
 
-export const forgotPasswordPageSchema = z.looseObject({
-  notice: z.string().optional(),
-});
+export const forgotPasswordPageSchema = z.looseObject({ notice: z.string().optional() });
 export type ForgotPasswordPageProps = z.infer<typeof forgotPasswordPageSchema>;
 
-export const resetPasswordPageSchema = z.looseObject({
-  token: z.string().optional(),
-  done: z.boolean().optional(),
-});
+export const resetPasswordPageSchema = z.looseObject({ token: z.string().optional(), done: z.boolean().optional() });
 export type ResetPasswordPageProps = z.infer<typeof resetPasswordPageSchema>;

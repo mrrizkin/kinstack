@@ -12,10 +12,7 @@ const props = defineProps<{ view: TableView }>();
 
 const { t } = useI18n();
 
-const perPageOptions = PAGE_SIZE_OPTIONS.map((size) => ({
-  label: `${size} rows`,
-  value: String(size),
-}));
+const perPageOptions = PAGE_SIZE_OPTIONS.map((size) => ({ label: `${size} rows`, value: String(size) }));
 
 const perPage = computed({
   get: () => String(props.view.perPage ?? 25),

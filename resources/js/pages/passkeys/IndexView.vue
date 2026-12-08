@@ -29,10 +29,7 @@ const notify = useNotify();
 const passkeys = ref([...props.passkeys]);
 const supported = supportsWebAuthn();
 
-const add = useDialog<null, { name: string }>({
-  label: "add passkey",
-  initialValues: () => ({ name: "This device" }),
-});
+const add = useDialog<null, { name: string }>({ label: "add passkey", initialValues: () => ({ name: "This device" }) });
 const addDialogOpen = openModel(add);
 const name = computed({ get: () => add.values.name, set: (value: string) => add.set("name", value) });
 const nameError = computed(() => add.errors.value.name ?? "");

@@ -45,9 +45,7 @@ const greeting = computed(() => {
   }
   return "Good night";
 });
-const formattedDate = new Intl.DateTimeFormat("en-US", {
-  dateStyle: "full",
-}).format(now);
+const formattedDate = new Intl.DateTimeFormat("en-US", { dateStyle: "full" }).format(now);
 
 const quickLinks: QuickLink[] = [
   {

@@ -33,11 +33,7 @@ function go(target: number) {
   router.get(
     props.url,
     { ...props.query, [props.pageParam]: target },
-    {
-      preserveState: true,
-      preserveScroll: true,
-      replace: true,
-    },
+    { preserveState: true, preserveScroll: true, replace: true },
   );
 }
 

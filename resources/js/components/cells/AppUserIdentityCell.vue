@@ -6,13 +6,7 @@ import AppCellBadge from "@/components/cells/AppCellBadge.vue";
 import type { CellBadgeSpec } from "@/components/cells/types";
 
 withDefaults(
-  defineProps<{
-    name: string;
-    username?: string;
-    email?: string;
-    badges?: CellBadgeSpec[];
-    truncate?: boolean;
-  }>(),
+  defineProps<{ name: string; username?: string; email?: string; badges?: CellBadgeSpec[]; truncate?: boolean }>(),
   { badges: () => [], truncate: false },
 );
 </script>

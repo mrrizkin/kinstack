@@ -5,27 +5,19 @@
       "label": "KinStack: start infrastructure",
       "type": "shell",
       "command": "just dev-infra-up",
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
+      "options": { "cwd": "${workspaceFolder}" },
       "problemMatcher": []
     },
     {
       "label": "KinStack: frontend dev server",
       "type": "shell",
       "command": "bun x vite",
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
+      "options": { "cwd": "${workspaceFolder}" },
       "isBackground": true,
       "problemMatcher": {
         "owner": "vite",
         "pattern": [{ "regexp": ".*" }],
-        "background": {
-          "activeOnStart": true,
-          "beginsPattern": ".*",
-          "endsPattern": "Local:.*"
-        }
+        "background": { "activeOnStart": true, "beginsPattern": ".*", "endsPattern": "Local:.*" }
       }
     }
   ]

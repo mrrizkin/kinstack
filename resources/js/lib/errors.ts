@@ -40,9 +40,5 @@ export function useServerErrors() {
   const message = (field: string, local?: Record<string, unknown>): string | undefined =>
     firstMessage(errors.value[field]) || firstMessage(local?.[field] as ErrorValue | undefined);
 
-  return {
-    errors,
-    message,
-    formError: computed(() => message("form")),
-  };
+  return { errors, message, formError: computed(() => message("form")) };
 }

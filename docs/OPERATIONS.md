@@ -2,15 +2,15 @@
 
 ## Service targets
 
-| Signal | Target |
-|---|---|
-| HTTP availability | 99.9% per month |
-| Document request p95 | < 500 ms |
-| API p95 | < 250 ms |
-| 5xx error rate | < 0.5% |
-| PostgreSQL RPO | ≤ 6 hours |
-| PostgreSQL RTO | ≤ 2 hours |
-| Audit retention | ≥ 1 year (enforced by `prune-audit`) |
+| Signal               | Target                               |
+| -------------------- | ------------------------------------ |
+| HTTP availability    | 99.9% per month                      |
+| Document request p95 | < 500 ms                             |
+| API p95              | < 250 ms                             |
+| 5xx error rate       | < 0.5%                               |
+| PostgreSQL RPO       | ≤ 6 hours                            |
+| PostgreSQL RTO       | ≤ 2 hours                            |
+| Audit retention      | ≥ 1 year (enforced by `prune-audit`) |
 
 These are internal targets, not a contractual SLA.
 
@@ -77,15 +77,15 @@ local ports and defaults live in `deploy/compose.yml` and `.env.example`.
 
 ## Alerts
 
-| Alert | Condition | Action |
-|---|---|---|
-| HTTP 5xx | > 1% for 5 minutes | Check request logs, database, and storage |
-| Latency | p95 > 1s for 10 minutes | Check database pool, slow queries, documents, and storage |
-| Readiness | 3 consecutive failures | Check PostgreSQL and Valkey |
-| Database pool | active connections = `DB_MAX_CONNS` | Look for slow queries or raise the pool |
-| Login lockout | spike in locked accounts or 429 | Check brute-force sources |
-| Media storage | storage unavailable errors | Check object storage and credentials |
-| TLS certificate | < 14 days | Renew at the reverse proxy |
+| Alert           | Condition                           | Action                                                    |
+| --------------- | ----------------------------------- | --------------------------------------------------------- |
+| HTTP 5xx        | > 1% for 5 minutes                  | Check request logs, database, and storage                 |
+| Latency         | p95 > 1s for 10 minutes             | Check database pool, slow queries, documents, and storage |
+| Readiness       | 3 consecutive failures              | Check PostgreSQL and Valkey                               |
+| Database pool   | active connections = `DB_MAX_CONNS` | Look for slow queries or raise the pool                   |
+| Login lockout   | spike in locked accounts or 429     | Check brute-force sources                                 |
+| Media storage   | storage unavailable errors          | Check object storage and credentials                      |
+| TLS certificate | < 14 days                           | Renew at the reverse proxy                                |
 
 ## Reverse proxy and client address
 

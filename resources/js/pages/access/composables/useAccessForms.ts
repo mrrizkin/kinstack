@@ -60,10 +60,7 @@ export function useAccessForms(props: AccessProps) {
   );
 
   const permissionOptions = computed(() =>
-    props.permissions.map((permission) => ({
-      label: permission.label,
-      value: permission.code,
-    })),
+    props.permissions.map((permission) => ({ label: permission.label, value: permission.code })),
   );
 
   const roleOptions = computed(() => props.role_options.map((role) => ({ label: role.name, value: role.code })));
@@ -141,20 +138,13 @@ export function useAccessForms(props: AccessProps) {
     router.post(
       accessURL(`/roles/${role.code}/delete${rolesPageQuery.value}`),
       {},
-      {
-        preserveScroll: true,
-        onFinish: () => deleteRole.done(),
-      },
+      { preserveScroll: true, onFinish: () => deleteRole.done() },
     );
   }
 
   const editRole = useDialog<Role, RoleEditValues>({
     label: "edit role",
-    initialValues: (role) => ({
-      name: role?.name ?? "",
-      description: role?.description ?? "",
-      rank: role?.rank ?? 20,
-    }),
+    initialValues: (role) => ({ name: role?.name ?? "", description: role?.description ?? "", rank: role?.rank ?? 20 }),
     idOf: (role) => role.code,
   });
 
@@ -311,48 +301,20 @@ export function useAccessForms(props: AccessProps) {
     if (role.is_system) {
       // Built-in roles are immutable: their metadata and permission set are
       // owned by migrations, so the UI only reports that they cannot change.
-      return [
-        {
-          label: "Built-in roles are read-only",
-          icon: icons.lock,
-          disabled: true,
-        },
-      ];
+      return [{ label: "Built-in roles are read-only", icon: icons.lock, disabled: true }];
     }
     return [
-      {
-        label: "Edit",
-        icon: icons.edit,
-        onSelect: () => openEditRole(role),
-      },
-      {
-        label: "Manage permissions",
-        icon: icons.sliders,
-        onSelect: () => openRolePermissions(role),
-      },
-      {
-        label: "Delete",
-        icon: icons.delete,
-        color: "error",
-        onSelect: () => requestDeleteRole(role),
-      },
+      { label: "Edit", icon: icons.edit, onSelect: () => openEditRole(role) },
+      { label: "Manage permissions", icon: icons.sliders, onSelect: () => openRolePermissions(role) },
+      { label: "Delete", icon: icons.delete, color: "error", onSelect: () => requestDeleteRole(role) },
     ];
   }
 
   function accessUserMenuItems(user: UserAccess): DropdownMenuItem[] {
     const busy = roleChange.busyId.value === user.public_id;
     return [
-      {
-        label: "Change role",
-        icon: icons.access,
-        disabled: busy,
-        onSelect: () => requestRoleChange(user),
-      },
-      {
-        label: "Manage permissions",
-        icon: icons.sliders,
-        onSelect: () => openUserOverrides(user),
-      },
+      { label: "Change role", icon: icons.access, disabled: busy, onSelect: () => requestRoleChange(user) },
+      { label: "Manage permissions", icon: icons.sliders, onSelect: () => openUserOverrides(user) },
     ];
   }
 

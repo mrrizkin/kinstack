@@ -3,9 +3,7 @@ import { describe, expect, mock, test } from "bun:test";
 import { ref } from "vue";
 import { z } from "zod";
 
-const page = ref<{ props: Record<string, unknown> }>({
-  props: { users: [{ id: "user-1" }] },
-});
+const page = ref<{ props: Record<string, unknown> }>({ props: { users: [{ id: "user-1" }] } });
 
 mock.module("@inertiajs/vue3", () => ({
   usePage: () => ({

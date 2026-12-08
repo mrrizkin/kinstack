@@ -6,9 +6,7 @@ import { pageInfoSchema } from "./pages";
  * WebAuthn returns browser-native binary fields, so these stay `unknown` until
  * `lib/webauthn.ts` casts them at the API boundary.
  */
-export const passkeyOptionsSchema = z.looseObject({
-  publicKey: z.record(z.string(), z.unknown()),
-});
+export const passkeyOptionsSchema = z.looseObject({ publicKey: z.record(z.string(), z.unknown()) });
 export type PasskeyOptions = z.infer<typeof passkeyOptionsSchema>;
 
 /** Credential payload posted back to `/passkeys/register` and `/login/passkey`. */

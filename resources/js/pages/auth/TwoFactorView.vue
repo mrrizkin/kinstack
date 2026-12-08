@@ -20,9 +20,7 @@ defineOptions({
   ],
 });
 
-const form = useForm({
-  code: "",
-});
+const form = useForm({ code: "" });
 
 // Authenticator codes are six digits, so they get one box per digit. Recovery
 // codes are longer and alphanumeric, so they fall back to a regular input.
@@ -46,9 +44,7 @@ const fields = computed<AuthFormField[]>(() => [
 function submit(payload: FormSubmitEvent<Record<string, unknown>>) {
   const value = payload.data.code;
   form.code = Array.isArray(value) ? value.join("") : String(value ?? "");
-  form.post("/2fa", {
-    onFinish: () => form.reset("code"),
-  });
+  form.post("/2fa", { onFinish: () => form.reset("code") });
 }
 
 function toggleRecoveryCode() {
@@ -61,9 +57,7 @@ function submitRecoveryCode() {
   if (!form.code.trim() || form.processing) {
     return;
   }
-  form.post("/2fa", {
-    onFinish: () => form.reset("code"),
-  });
+  form.post("/2fa", { onFinish: () => form.reset("code") });
 }
 
 function cancel() {

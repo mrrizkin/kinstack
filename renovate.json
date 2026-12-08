@@ -5,27 +5,12 @@
   "schedule": ["before 5am on monday"],
   "labels": ["dependencies"],
   "rangeStrategy": "bump",
-  "lockFileMaintenance": {
-    "enabled": true,
-    "schedule": ["before 5am on monday"]
-  },
+  "lockFileMaintenance": { "enabled": true, "schedule": ["before 5am on monday"] },
   "packageRules": [
-    {
-      "matchManagers": ["gomod"],
-      "groupName": "go dependencies"
-    },
-    {
-      "matchManagers": ["npm"],
-      "groupName": "frontend dependencies"
-    },
-    {
-      "matchManagers": ["github-actions"],
-      "groupName": "ci actions"
-    },
-    {
-      "matchManagers": ["dockerfile", "docker-compose"],
-      "groupName": "container images"
-    },
+    { "matchManagers": ["gomod"], "groupName": "go dependencies" },
+    { "matchManagers": ["npm"], "groupName": "frontend dependencies" },
+    { "matchManagers": ["github-actions"], "groupName": "ci actions" },
+    { "matchManagers": ["dockerfile", "docker-compose"], "groupName": "container images" },
     {
       "matchManagers": ["npm"],
       "matchPackageNames": ["typescript"],

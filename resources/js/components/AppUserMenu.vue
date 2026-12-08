@@ -42,24 +42,12 @@ function persistTheme(next: ThemePreference) {
 
 const items = computed<DropdownMenuItem[][]>(() => {
   const groups: DropdownMenuItem[][] = [
-    [
-      {
-        type: "label",
-        label: displayName.value,
-        avatar: { src: avatarSrc.value, alt: displayName.value, size: "sm" },
-      },
-    ],
+    [{ type: "label", label: displayName.value, avatar: { src: avatarSrc.value, alt: displayName.value, size: "sm" } }],
   ];
 
   // The break-glass super admin has no profile row; /profile would redirect.
   if (!actor.value?.superuser) {
-    groups.push([
-      {
-        label: t("shell.userMenu.settings"),
-        icon: icons.settings,
-        to: "/profile",
-      },
-    ]);
+    groups.push([{ label: t("shell.userMenu.settings"), icon: icons.settings, to: "/profile" }]);
   }
 
   groups.push([
@@ -88,11 +76,7 @@ const items = computed<DropdownMenuItem[][]>(() => {
         notificationsOpen.value = true;
       },
     },
-    {
-      label: t("shell.userMenu.help"),
-      icon: icons.help,
-      to: "/help",
-    },
+    { label: t("shell.userMenu.help"), icon: icons.help, to: "/help" },
   ]);
 
   groups.push([

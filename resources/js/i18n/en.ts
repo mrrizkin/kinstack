@@ -4,11 +4,7 @@ export const messages = {
   shell: {
     searchMenu: "Search menu…",
     help: "Help & support",
-    groups: {
-      main: "Main",
-      administration: "Administration",
-      system: "System",
-    },
+    groups: { main: "Main", administration: "Administration", system: "System" },
     nav: {
       dashboard: "Dashboard",
       users: "Users",
@@ -17,29 +13,14 @@ export const messages = {
       media: "Media",
       notifications: "Notifications",
     },
-    workspace: {
-      dashboard: "Dashboard",
-      help: "Help & support",
-    },
+    workspace: { dashboard: "Dashboard", help: "Help & support" },
     settings: {
       title: "Settings",
-      groups: {
-        account: "Account",
-        access: "Access",
-      },
+      groups: { account: "Account", access: "Access" },
       sections: {
-        profile: {
-          title: "Profile",
-          description: "Your account details and public profile.",
-        },
-        security: {
-          title: "Security",
-          description: "Password, two-step verification, and active sessions.",
-        },
-        preferences: {
-          title: "Preferences",
-          description: "Theme and notification preferences for your account.",
-        },
+        profile: { title: "Profile", description: "Your account details and public profile." },
+        security: { title: "Security", description: "Password, two-step verification, and active sessions." },
+        preferences: { title: "Preferences", description: "Theme and notification preferences for your account." },
         passkeys: {
           title: "Passkeys",
           description: "Sign in without a password using your fingerprint, face, or device PIN.",
@@ -67,17 +48,9 @@ export const messages = {
       help: "Help & support",
       logout: "Sign out",
     },
-    publicNav: {
-      features: "Features",
-      security: "Security",
-      signIn: "Sign in",
-    },
-    filters: {
-      close: "Close filters",
-    },
-    sidebar: {
-      toggle: "Open or close sidebar",
-    },
+    publicNav: { features: "Features", security: "Security", signIn: "Sign in" },
+    filters: { close: "Close filters" },
+    sidebar: { toggle: "Open or close sidebar" },
     pwa: {
       title: "Update available",
       description: "Reload to run the latest version of KinStack.",
@@ -91,11 +64,7 @@ export const messages = {
       next: "Next",
       page: "Page {page} / {pages}",
     },
-    table: {
-      view: "View",
-      columns: "Columns",
-      showAll: "Show all",
-    },
+    table: { view: "View", columns: "Columns", showAll: "Show all" },
     notifications: {
       title: "Notifications",
       unread: "{count} unread",

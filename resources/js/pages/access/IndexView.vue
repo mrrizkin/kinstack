@@ -67,14 +67,9 @@ const {
 } = useAccessForms(props);
 
 const roleView = useTableView("access.roles", createRoleColumns({ menuItems: roleMenuItems }), { paged: false });
-const userView = useTableView(
-  "access.users",
-  createUserColumns({
-    roleLabel,
-    menuItems: accessUserMenuItems,
-  }),
-  { paged: false },
-);
+const userView = useTableView("access.users", createUserColumns({ roleLabel, menuItems: accessUserMenuItems }), {
+  paged: false,
+});
 
 const emptyRoleActions = computed(() => [
   { label: "Create a role", icon: icons.add, onClick: () => (showCreateRole.value = true) },

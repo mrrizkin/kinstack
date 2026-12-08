@@ -87,10 +87,7 @@ export function createAuditColumns(): TableColumn<Entry>[] {
       accessorKey: "outcome",
       header: "Outcome",
       cell: ({ row }) =>
-        h(AppCellBadge, {
-          color: outcomeColor(row.original.outcome),
-          label: outcomeLabel(row.original.outcome),
-        }),
+        h(AppCellBadge, { color: outcomeColor(row.original.outcome), label: outcomeLabel(row.original.outcome) }),
     },
   ];
 }

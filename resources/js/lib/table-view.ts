@@ -95,11 +95,13 @@ export function useTableView<T>(
     allColumns.value.filter((column) => !isHideable(column) || !state.hidden.includes(columnID(column))),
   );
   const items = computed<TableViewItem[]>(() =>
-    allColumns.value.filter(isHideable).map((column) => ({
-      id: columnID(column),
-      label: columnLabel(column),
-      visible: !state.hidden.includes(columnID(column)),
-    })),
+    allColumns.value
+      .filter(isHideable)
+      .map((column) => ({
+        id: columnID(column),
+        label: columnLabel(column),
+        visible: !state.hidden.includes(columnID(column)),
+      })),
   );
 
   function toggle(id: string) {

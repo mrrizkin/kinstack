@@ -53,9 +53,7 @@ function serializeCredential(credential: PublicKeyCredential): PasskeyCredential
     id: credential.id,
     rawId: encode(credential.rawId),
     type: credential.type,
-    response: {
-      clientDataJSON: encode(response.clientDataJSON),
-    },
+    response: { clientDataJSON: encode(response.clientDataJSON) },
   };
   if (response instanceof AuthenticatorAttestationResponse) {
     serialized.response = {

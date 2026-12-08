@@ -19,30 +19,15 @@ export interface UserColumnsContext {
 
 export function createRoleColumns(ctx: RoleColumnsContext): TableColumn<Role>[] {
   return [
-    {
-      accessorKey: "name",
-      header: "Role",
-      cell: ({ row }) => h(RoleNameCell, { role: row.original }),
-    },
-    {
-      accessorKey: "rank",
-      header: "Priority",
-      cell: ({ row }) => String(row.original.rank),
-    },
-    {
-      id: "permissions",
-      header: "Permissions",
-      cell: ({ row }) => `${row.original.permissions.length} permissions`,
-    },
+    { accessorKey: "name", header: "Role", cell: ({ row }) => h(RoleNameCell, { role: row.original }) },
+    { accessorKey: "rank", header: "Priority", cell: ({ row }) => String(row.original.rank) },
+    { id: "permissions", header: "Permissions", cell: ({ row }) => `${row.original.permissions.length} permissions` },
     {
       id: "actions",
       header: "Actions",
       meta: { class: { th: "text-right" } },
       cell: ({ row }) =>
-        h(AppCellRowMenu, {
-          items: ctx.menuItems(row.original),
-          label: `Actions for role ${row.original.name}`,
-        }),
+        h(AppCellRowMenu, { items: ctx.menuItems(row.original), label: `Actions for role ${row.original.name}` }),
     },
   ];
 }
@@ -52,17 +37,9 @@ export function createUserColumns(ctx: UserColumnsContext): TableColumn<UserAcce
     {
       accessorKey: "display_name",
       header: "User",
-      cell: ({ row }) =>
-        h(AppUserIdentityCell, {
-          name: row.original.display_name,
-          username: row.original.username,
-        }),
+      cell: ({ row }) => h(AppUserIdentityCell, { name: row.original.display_name, username: row.original.username }),
     },
-    {
-      accessorKey: "role",
-      header: "Role",
-      cell: ({ row }) => ctx.roleLabel(row.original.role),
-    },
+    { accessorKey: "role", header: "Role", cell: ({ row }) => ctx.roleLabel(row.original.role) },
     {
       id: "overrides",
       header: "Custom permissions",
@@ -73,10 +50,7 @@ export function createUserColumns(ctx: UserColumnsContext): TableColumn<UserAcce
       header: "Actions",
       meta: { class: { th: "text-right" } },
       cell: ({ row }) =>
-        h(AppCellRowMenu, {
-          items: ctx.menuItems(row.original),
-          label: `Actions for ${row.original.display_name}`,
-        }),
+        h(AppCellRowMenu, { items: ctx.menuItems(row.original), label: `Actions for ${row.original.display_name}` }),
     },
   ];
 }

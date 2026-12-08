@@ -53,10 +53,7 @@ export function useSecurityForms(props: SecurityFormsProps) {
   }
 
   // ---- Sessions ----
-  const session = useConfirmation<ActiveSession>({
-    label: "revoke session",
-    idOf: (target) => target.public_id,
-  });
+  const session = useConfirmation<ActiveSession>({ label: "revoke session", idOf: (target) => target.public_id });
   const pendingSession = subjectModel(session);
   const revokingSession = session.isRunning;
 
@@ -126,10 +123,7 @@ export function useSecurityForms(props: SecurityFormsProps) {
     if (!begin.start()) {
       return;
     }
-    router.post("/profile/two-factor/begin", undefined, {
-      preserveScroll: true,
-      onFinish: () => begin.settled(),
-    });
+    router.post("/profile/two-factor/begin", undefined, { preserveScroll: true, onFinish: () => begin.settled() });
   }
 
   function openEnrollDialog() {

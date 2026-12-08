@@ -23,10 +23,7 @@ export function usePageSchema<S extends z.ZodType>(schema: S): z.infer<S> {
   const props: Record<string, unknown> = {};
 
   for (const key of Object.keys(parsed.value)) {
-    Object.defineProperty(props, key, {
-      enumerable: true,
-      get: () => parsed.value[key],
-    });
+    Object.defineProperty(props, key, { enumerable: true, get: () => parsed.value[key] });
   }
 
   return props as z.infer<S>;

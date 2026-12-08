@@ -51,14 +51,7 @@ const {
   confirmResetPassword,
 } = useUserForms(props);
 
-const view = useTableView(
-  "users",
-  createUserColumns({
-    roleLabel,
-    menuItems: userMenuItems,
-  }),
-  { paged: false },
-);
+const view = useTableView("users", createUserColumns({ roleLabel, menuItems: userMenuItems }), { paged: false });
 
 const emptyActions = computed(() => {
   const actions: { label: string; icon: string; onClick: () => void }[] = [];

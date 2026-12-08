@@ -15,10 +15,7 @@ defineOptions({
 
 const props = usePageSchema(resetPasswordPageSchema);
 
-const form = useForm({
-  new_password: "",
-  confirm_password: "",
-});
+const form = useForm({ new_password: "", confirm_password: "" });
 
 const fields = computed<AuthFormField[]>(() => [
   {

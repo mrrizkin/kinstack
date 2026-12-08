@@ -12,14 +12,7 @@ import {
   type AuditPreset,
 } from "./presets";
 
-const base: AuditFilterState = {
-  actor_key: "",
-  action: ALL_FILTER,
-  outcome: ALL_FILTER,
-  search: "",
-  from: "",
-  to: "",
-};
+const base: AuditFilterState = { actor_key: "", action: ALL_FILTER, outcome: ALL_FILTER, search: "", from: "", to: "" };
 
 function preset(key: string, actorKey = "actor-1"): AuditPreset {
   const found = createAuditPresets({ today: "2026-03-15", actorKey }).find((item) => item.key === key);

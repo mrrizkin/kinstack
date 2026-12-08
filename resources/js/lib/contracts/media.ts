@@ -12,8 +12,5 @@ export const assetSchema = z.looseObject({
 });
 export type Asset = z.infer<typeof assetSchema>;
 
-export const mediaPageSchema = z.looseObject({
-  assets: z.array(assetSchema).default([]),
-  page: pageInfoSchema,
-});
+export const mediaPageSchema = z.looseObject({ assets: z.array(assetSchema).default([]), page: pageInfoSchema });
 export type MediaPageProps = z.infer<typeof mediaPageSchema>;

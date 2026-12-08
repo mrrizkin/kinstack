@@ -42,10 +42,7 @@ export function useRoleChange(): RoleChange {
     isOpen: dialog.isOpen,
     isSaving: dialog.isSaving,
     busyId: dialog.busyId,
-    role: computed({
-      get: () => dialog.values.role,
-      set: (role: string) => dialog.set("role", role),
-    }),
+    role: computed({ get: () => dialog.values.role, set: (role: string) => dialog.set("role", role) }),
     open: (subject) => dialog.open(subject),
     close: () => dialog.close(),
     save: () => dialog.save(),

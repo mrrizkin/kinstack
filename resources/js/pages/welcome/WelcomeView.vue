@@ -59,12 +59,7 @@ const securityPoints = [
 ];
 
 const links = [
-  {
-    label: "Sign in to your account",
-    to: "/login",
-    trailingIcon: icons.arrowRight,
-    size: "lg" as const,
-  },
+  { label: "Sign in to your account", to: "/login", trailingIcon: icons.arrowRight, size: "lg" as const },
   {
     label: "View features",
     to: "/#features",

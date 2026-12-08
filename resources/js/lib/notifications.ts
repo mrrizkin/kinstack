@@ -179,10 +179,7 @@ export function useNotificationFeed(options: NotificationFeedOptions): Notificat
     send({ type: "markAll" });
     error.value = null;
     try {
-      await request("/notifications/read-all", z.unknown(), {
-        method: "POST",
-        csrfToken: options.csrfToken(),
-      });
+      await request("/notifications/read-all", z.unknown(), { method: "POST", csrfToken: options.csrfToken() });
     } catch {
       error.value = "markAll";
       return;

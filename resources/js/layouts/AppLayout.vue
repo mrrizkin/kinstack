@@ -35,40 +35,19 @@ const sidebarOpen = ref(false);
 const primaryNavigation = computed<NavigationGroup[]>(() => [
   {
     label: t("shell.groups.main"),
-    items: [
-      {
-        label: t("shell.nav.dashboard"),
-        path: "/dashboard",
-        icon: icons.dashboard,
-      },
-    ],
+    items: [{ label: t("shell.nav.dashboard"), path: "/dashboard", icon: icons.dashboard }],
   },
   {
     label: t("shell.groups.administration"),
     items: [
-      {
-        label: t("shell.nav.users"),
-        path: "/users",
-        icon: icons.users,
-        permission: PERMISSIONS.usersView,
-      },
-      {
-        label: t("shell.nav.access"),
-        path: "/access",
-        icon: icons.access,
-        permission: PERMISSIONS.accessManage,
-      },
+      { label: t("shell.nav.users"), path: "/users", icon: icons.users, permission: PERMISSIONS.usersView },
+      { label: t("shell.nav.access"), path: "/access", icon: icons.access, permission: PERMISSIONS.accessManage },
     ],
   },
   {
     label: t("shell.groups.system"),
     items: [
-      {
-        label: t("shell.nav.audit"),
-        path: "/audit",
-        icon: icons.audit,
-        permission: PERMISSIONS.auditView,
-      },
+      { label: t("shell.nav.audit"), path: "/audit", icon: icons.audit, permission: PERMISSIONS.auditView },
       {
         label: t("shell.nav.media"),
         path: "/media",
@@ -76,11 +55,7 @@ const primaryNavigation = computed<NavigationGroup[]>(() => [
         permission: PERMISSIONS.mediaView,
         requiresMedia: true,
       },
-      {
-        label: t("shell.nav.notifications"),
-        path: "/notifications",
-        icon: icons.notifications,
-      },
+      { label: t("shell.nav.notifications"), path: "/notifications", icon: icons.notifications },
     ],
   },
 ]);
@@ -167,23 +142,9 @@ const searchGroups = computed<{ id: string; label: string; items: CommandGroupIt
     ...visibleGroups.value.map((group) => ({
       id: group.label.toLowerCase(),
       label: group.label,
-      items: group.items.map((item) => ({
-        label: item.label,
-        icon: item.icon,
-        to: item.path,
-      })),
+      items: group.items.map((item) => ({ label: item.label, icon: item.icon, to: item.path })),
     })),
-    {
-      id: "help",
-      label: t("shell.help"),
-      items: [
-        {
-          label: t("shell.help"),
-          icon: icons.help,
-          to: "/help",
-        },
-      ],
-    },
+    { id: "help", label: t("shell.help"), items: [{ label: t("shell.help"), icon: icons.help, to: "/help" }] },
   ].filter((group) => group.items.length > 0),
 );
 

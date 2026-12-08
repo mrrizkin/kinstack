@@ -15,13 +15,7 @@ export interface CreateUserForm {
   display_name: string;
   password: string;
   role: string;
-  errors: {
-    username?: string;
-    email?: string;
-    display_name?: string;
-    password?: string;
-    role?: string;
-  };
+  errors: { username?: string; email?: string; display_name?: string; password?: string; role?: string };
   processing: boolean;
 }
 
@@ -58,11 +52,7 @@ export function createUserColumns(ctx: UserColumnsContext): TableColumn<User>[] 
           badges: row.original.invited ? [{ label: "Invited", color: "info" }] : [],
         }),
     },
-    {
-      accessorKey: "role",
-      header: "Role",
-      cell: ({ row }) => ctx.roleLabel(row.original.role),
-    },
+    { accessorKey: "role", header: "Role", cell: ({ row }) => ctx.roleLabel(row.original.role) },
     {
       accessorKey: "is_active",
       header: "Status",
@@ -78,10 +68,7 @@ export function createUserColumns(ctx: UserColumnsContext): TableColumn<User>[] 
       header: "Actions",
       meta: { class: { th: "text-right" } },
       cell: ({ row }) =>
-        h(AppCellRowMenu, {
-          items: ctx.menuItems(row.original),
-          label: `Actions for ${row.original.display_name}`,
-        }),
+        h(AppCellRowMenu, { items: ctx.menuItems(row.original), label: `Actions for ${row.original.display_name}` }),
     },
   ];
 }

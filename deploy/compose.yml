@@ -81,7 +81,7 @@ services:
       - kinstack-postgres:/var/lib/postgresql
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      test: ["CMD-SHELL", 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
       interval: 5s
       timeout: 5s
       retries: 10
@@ -97,7 +97,7 @@ services:
       - kinstack-valkey:/data
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "valkey-cli --no-auth-warning -a \"$$VALKEY_PASSWORD\" ping | grep -q PONG"]
+      test: ["CMD-SHELL", 'valkey-cli --no-auth-warning -a "$$VALKEY_PASSWORD" ping | grep -q PONG']
       interval: 5s
       timeout: 3s
       retries: 10
@@ -245,7 +245,6 @@ services:
     volumes:
       - kinstack-openobserve:/data
     restart: unless-stopped
-
 
 volumes:
   kinstack-postgres:

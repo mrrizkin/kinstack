@@ -21,10 +21,7 @@ createInertiaApp({
 
   resolve: (name: string) => resolvePageComponent(`./pages/${name}.vue`, pages),
 
-  progress: {
-    color: "var(--ui-primary)",
-    showSpinner: false,
-  },
+  progress: { color: "var(--ui-primary)", showSpinner: false },
 
   setup({ el, App, props, plugin }) {
     const pageProps = sharedPagePropsSchema.parse(props.initialPage.props);
@@ -47,9 +44,7 @@ createInertiaApp({
     void installGlitchTip(app, pageProps.observability?.glitchtip).finally(() => app.mount(el));
   },
 
-  defaults: {
-    visitOptions: () => ({ viewTransition: true }),
-  },
+  defaults: { visitOptions: () => ({ viewTransition: true }) },
 });
 
 router.on("navigate", (event) => {

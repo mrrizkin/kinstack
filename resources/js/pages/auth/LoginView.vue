@@ -31,10 +31,7 @@ const passkeyRequest = useAction();
 const passkeyLoading = passkeyRequest.isRunning;
 const passkeyError = ref("");
 
-const form = useForm({
-  username: "",
-  password: "",
-});
+const form = useForm({ username: "", password: "" });
 
 const credentialsError = computed(() => {
   const errors = form.errors as Record<string, string | undefined>;
@@ -82,9 +79,7 @@ function submit(payload: FormSubmitEvent<Record<string, unknown>>) {
     return;
   }
 
-  form.post("/login", {
-    onFinish: () => form.reset("password"),
-  });
+  form.post("/login", { onFinish: () => form.reset("password") });
 }
 
 async function submitPasskey() {

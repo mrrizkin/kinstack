@@ -19,32 +19,32 @@ HTTP
 
 ## Directories
 
-| Path | Responsibility |
-|---|---|
-| `cmd/` | application and migration entry points |
-| `config/` | environment loading and startup validation |
-| `internal/bootstrap/` | Fiber, middleware, dependency wiring, route table |
-| `internal/features/` | application capabilities |
-| `internal/platform/` | shared infrastructure |
-| `resources/js/` | Vue pages, layouts, components, i18n, email templates |
-| `resources/views/` | server-rendered document shell |
-| `db/migrations/` | Goose migrations |
-| `deploy/` | Docker Compose services |
+| Path                  | Responsibility                                        |
+| --------------------- | ----------------------------------------------------- |
+| `cmd/`                | application and migration entry points                |
+| `config/`             | environment loading and startup validation            |
+| `internal/bootstrap/` | Fiber, middleware, dependency wiring, route table     |
+| `internal/features/`  | application capabilities                              |
+| `internal/platform/`  | shared infrastructure                                 |
+| `resources/js/`       | Vue pages, layouts, components, i18n, email templates |
+| `resources/views/`    | server-rendered document shell                        |
+| `db/migrations/`      | Goose migrations                                      |
+| `deploy/`             | Docker Compose services                               |
 
 ## Feature slices
 
 Each slice owns its HTTP boundary, application logic, persistence contract, and
 tests.
 
-| File | Responsibility |
-|---|---|
-| `handler.go` | parse input, validate transport data, map errors |
-| `service.go` | application logic |
-| `repository.go` | consumer-owned persistence interface |
-| `repository_pg.go` | PostgreSQL adapter |
-| `repository_mem.go` | in-memory adapter for tests |
-| `dto.go` | request and response types |
-| `errors.go` | expected application errors |
+| File                | Responsibility                                   |
+| ------------------- | ------------------------------------------------ |
+| `handler.go`        | parse input, validate transport data, map errors |
+| `service.go`        | application logic                                |
+| `repository.go`     | consumer-owned persistence interface             |
+| `repository_pg.go`  | PostgreSQL adapter                               |
+| `repository_mem.go` | in-memory adapter for tests                      |
+| `dto.go`            | request and response types                       |
+| `errors.go`         | expected application errors                      |
 
 Rules:
 

@@ -8,33 +8,13 @@ import { icons } from "@/lib/icons";
 const props = defineProps<{ collapsed?: boolean }>();
 const { t } = useI18n();
 
-const workspace = {
-  label: "KinStack",
-  avatar: { alt: "K", size: "sm" as const },
-};
+const workspace = { label: "KinStack", avatar: { alt: "K", size: "sm" as const } };
 
 const items = computed<DropdownMenuItem[][]>(() => {
   const groups: DropdownMenuItem[][] = [
-    [
-      {
-        ...workspace,
-        type: "label",
-      },
-    ],
-    [
-      {
-        label: t("shell.workspace.dashboard"),
-        icon: icons.dashboard,
-        to: "/dashboard",
-      },
-    ],
-    [
-      {
-        label: t("shell.workspace.help"),
-        icon: icons.help,
-        to: "/help",
-      },
-    ],
+    [{ ...workspace, type: "label" }],
+    [{ label: t("shell.workspace.dashboard"), icon: icons.dashboard, to: "/dashboard" }],
+    [{ label: t("shell.workspace.help"), icon: icons.help, to: "/help" }],
   ];
 
   return groups;

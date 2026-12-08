@@ -65,12 +65,7 @@ export function useUserForms(props: UsersProps) {
   // ---- Invite user ----
   const invite = useDialog<null, InviteValues>({
     label: "invite user",
-    initialValues: () => ({
-      email: "",
-      username: "",
-      display_name: "",
-      role: props.roles[0]?.code ?? "",
-    }),
+    initialValues: () => ({ email: "", username: "", display_name: "", role: props.roles[0]?.code ?? "" }),
   });
 
   const showInvite = openModel(invite);
@@ -84,11 +79,7 @@ export function useUserForms(props: UsersProps) {
   const headerActions = computed<DropdownMenuItem[]>(() => {
     const actions: DropdownMenuItem[] = [];
     if (can(PERMISSIONS.accessManage)) {
-      actions.push({
-        label: "Access",
-        icon: icons.access,
-        to: "/access",
-      });
+      actions.push({ label: "Access", icon: icons.access, to: "/access" });
     }
     if (can(PERMISSIONS.usersManage)) {
       actions.push({
@@ -120,10 +111,7 @@ export function useUserForms(props: UsersProps) {
     router.post(
       usersURL(`/${user.public_id}/active`),
       { is_active: isActive },
-      {
-        preserveScroll: true,
-        onFinish: () => activity.done(),
-      },
+      { preserveScroll: true, onFinish: () => activity.done() },
     );
   }
 
@@ -183,11 +171,7 @@ export function useUserForms(props: UsersProps) {
     roleChange.save();
     router.put(
       usersURL(`/${user.public_id}`),
-      {
-        email: user.email ?? "",
-        display_name: user.display_name,
-        role: roleValue.value,
-      },
+      { email: user.email ?? "", display_name: user.display_name, role: roleValue.value },
       {
         preserveScroll: true,
         onSuccess: () => roleChange.committed(),
@@ -200,18 +184,8 @@ export function useUserForms(props: UsersProps) {
   function userMenuItems(user: User): DropdownMenuItem[] {
     const busy = busyUserId.value === user.public_id;
     return [
-      {
-        label: "Change role",
-        icon: icons.access,
-        disabled: busy,
-        onSelect: () => requestRoleChange(user),
-      },
-      {
-        label: "Reset password",
-        icon: icons.key,
-        disabled: busy,
-        onSelect: () => resetPassword(user),
-      },
+      { label: "Change role", icon: icons.access, disabled: busy, onSelect: () => requestRoleChange(user) },
+      { label: "Reset password", icon: icons.key, disabled: busy, onSelect: () => resetPassword(user) },
       {
         label: user.is_active ? "Deactivate" : "Activate",
         icon: user.is_active ? icons.userDeactivate : icons.userActivate,

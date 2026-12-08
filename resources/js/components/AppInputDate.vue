@@ -41,10 +41,7 @@ const props = withDefaults(defineProps<Props>(), {
 /** Single date: `YYYY-MM-DD`. Range: `{ start, end }` as `YYYY-MM-DD`. */
 const model = defineModel<string | DateRangeInput>({ default: "" });
 
-const inputDate = useTemplateRef<{
-  $el?: HTMLElement;
-  inputsRef?: { $el?: HTMLElement }[];
-}>("inputDate");
+const inputDate = useTemplateRef<{ $el?: HTMLElement; inputsRef?: { $el?: HTMLElement }[] }>("inputDate");
 
 // Prefer the first date segment (as documented by Nuxt UI) and fall back to the field root.
 const pickerReference = computed(() => inputDate.value?.inputsRef?.[0]?.$el ?? inputDate.value?.$el);

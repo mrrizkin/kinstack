@@ -10,7 +10,5 @@ export const metricsSchema = z.looseObject({
 });
 export type Metrics = z.infer<typeof metricsSchema>;
 
-export const dashboardPageSchema = z.looseObject({
-  metrics: metricsSchema,
-});
+export const dashboardPageSchema = z.looseObject({ metrics: metricsSchema });
 export type DashboardPageProps = z.infer<typeof dashboardPageSchema>;

@@ -1,11 +1,6 @@
 import type { App } from "vue";
 
-type GlitchTipConfig = {
-  dsn?: string;
-  environment?: string;
-  release?: string;
-  traces_sample_rate?: number;
-};
+type GlitchTipConfig = { dsn?: string; environment?: string; release?: string; traces_sample_rate?: number };
 
 type SentryModule = typeof import("@sentry/vue");
 

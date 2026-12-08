@@ -50,8 +50,8 @@ design decision passes one question: **does this make the system simpler?**
 - Simplicity is the hardest revision, not the first draft. Spend design time
   before writing.
 
-`[RITUS]` *What did this change make simpler? If the answer is "nothing yet",
-when will it?*
+`[RITUS]` _What did this change make simpler? If the answer is "nothing yet",
+when will it?_
 Real violation: `docs/STYLE.md` was a second copy of this standard. Two copies
 kept in agreement are a cost paid for a reader who does not exist.
 
@@ -77,8 +77,8 @@ or at the assertion, never silently.
 
 `[GATE]` `just lint-go` (`go vet`, `staticcheck`), `just test-go`.
 
-`[RITUS]` *Where is the invariant owned, and is it asserted there rather than in
-each caller?*
+`[RITUS]` _Where is the invariant owned, and is it asserted there rather than in
+each caller?_
 Real violation: `internal/features/notifications/service.go` compared
 `recipientPublicID == ""` in four separate methods, each free to drift into a
 slightly different check.
@@ -104,7 +104,7 @@ needed exists.
 bounds themselves are not gated: no script can tell whether a limit is the right
 number, only that one exists.
 
-`[RITUS]` *What is the limit, where is it configured, and what happens at it?*
+`[RITUS]` _What is the limit, where is it configured, and what happens at it?_
 Real violation: `@maizzle/framework`, an email build tool with no runtime use,
 sat in `dependencies` beside packages that ship to the browser, and a patched
 transitive `decode-uri-component` was left to whoever ran `bun install` next.
@@ -129,7 +129,7 @@ crashes. `Status` is a typed enum mirrored by the schema's `CHECK` constraint, a
 `transitionStatus` is the only place the state changes. That is the shape the
 next state machine must copy.
 
-`[RITUS]` *Draw the states. Which one has no exit, and which one has two?*
+`[RITUS]` _Draw the states. Which one has no exit, and which one has two?_
 The browser copy lives in `resources/js/lib/dialog.ts`: every modal and
 slideover is `closed | editing | saving` (or `closed | confirming | running`),
 with the transition table written above the one `transition` function. A
@@ -181,8 +181,8 @@ defaults carry `//kinstack:allow-nondeterminism` with a reason:
 measures latency, and the log/observability writers stamp their own time. Every
 other clock is a parameter.
 
-`[RITUS]` *Could this test fail on another machine, at another minute, in another
-order?*
+`[RITUS]` _Could this test fail on another machine, at another minute, in another
+order?_
 Real violation: eight memory repositories call `time.Now()` inside the
 repository, while `apitoken` alone takes an injected `now`. Only one slice was
 replayable, and nothing in the code said so.
@@ -227,7 +227,7 @@ Validate fully at the edge, trust types inside.
 fails when the committed output is stale), `just check-secrets` (CI), and the
 CI migration job, which applies every migration up before the suite runs.
 
-`[RITUS]` *What is the untrusted edge here, and where exactly is it parsed?*
+`[RITUS]` _What is the untrusted edge here, and where exactly is it parsed?_
 Real violation: `internal/features/auth/handler_oauth.go` continued the callback
 when the PKCE verifier was missing, so a replayed state reached the provider with
 an unprotected exchange.
@@ -271,8 +271,8 @@ stay in bounds) and `internal/features/audit/filter_property_test.go` (any
 accepted time is an absolute UTC instant). Coverage is reported, never required:
 a number invites writing tests for the number.
 
-`[RITUS]` *Which invariant in this change is only checked by a happy-path
-example?*
+`[RITUS]` _Which invariant in this change is only checked by a happy-path
+example?_
 Real violation: in `internal/features/apitoken`, flipping `result.RevokedAt !=
 nil` to `false &&` passed the handler tests. The simulation caught it at
 operation 10 of 300.
@@ -299,8 +299,8 @@ handler passes
 that did not come from `log.ForRequest(logger, c.RequestID())`. Bootstrap logs —
 startup, shutdown, background workers — have no request and are out of scope.
 
-`[RITUS]` *Simulate this failing in production. Can you tell why from telemetry
-alone?*
+`[RITUS]` _Simulate this failing in production. Can you tell why from telemetry
+alone?_
 Real violation: the OAuth callback redirected to `/login` on five failure paths
 without logging why, leaving a failed login to be guessed at from the outside.
 
@@ -338,7 +338,7 @@ with its number. The file only ratchets down: a listed function may be deleted
 once it drops under the ceiling, never raised, and a function that is not listed
 may not cross 15 at all.
 
-`[RITUS]` *Can you say what this function does in one sentence, without "and"?*
+`[RITUS]` _Can you say what this function does in one sentence, without "and"?_
 Real violation: `config.(AppConfig).Validate` reached cognitive complexity 31 in
 one function that validated identity, limits, network, and production at once.
 
@@ -360,9 +360,9 @@ documentation and the only kind that cannot go stale.
   (`source` / `target`). This is a technique, not a law: `input` / `output` and
   `read` / `write` are correct even when the lengths differ.
 
-`[RITUS]` *Read the names in this diff with the comments deleted. Do they still
+`[RITUS]` _Read the names in this diff with the comments deleted. Do they still
 explain the system? Does any name put the qualifier before its subject, or bury
-its unit in the middle?*
+its unit in the middle?_
 
 Real violation (fixed): `maxUploadSize`, `maxCSPReportBytes`, `maxLogLineBytes`,
 and `maxDocumentBytes` named the qualifier first, so the unit sat in the middle
@@ -373,7 +373,7 @@ of the identifier and the family never sorted together. The family now reads
 # 10. Show, Don't Tell
 
 Code, names, and types replace comments. Examples replace explanation. A comment
-exists only for *why* — a constraint that the code cannot express.
+exists only for _why_ — a constraint that the code cannot express.
 
 - No documentation that restates the code. No TODO explaining what the diff
   already says.
@@ -382,8 +382,8 @@ exists only for *why* — a constraint that the code cannot express.
   building, not its status, roadmap, or history. Decisions and task state live
   in the tracker, not the repository.
 
-`[RITUS]` *Delete every comment in this diff. What did you lose? If nothing, why
-was it written?*
+`[RITUS]` _Delete every comment in this diff. What did you lose? If nothing, why
+was it written?_
 Real violation: `docs/STYLE.md` restated this document's foundation almost line
 for line, so one rule had two homes and one of them went stale.
 
@@ -449,7 +449,7 @@ Frontend specifics:
 
 `[GATE]` `just verify`, `just check-feature-slices`, `just check-icons`.
 
-`[RITUS]` *What existing thing did this change fail to reuse?*
+`[RITUS]` _What existing thing did this change fail to reuse?_
 Real violation: `shrink` in the pagination property test and `bounded` in the
 audit property test were the same function, so a fix to one would leave the other
 wrong.
@@ -509,13 +509,13 @@ violation that actually happened in this repository.
 
 Slices deliberately not simulated, with the reason:
 
-| Slice | Why not |
-|---|---|
-| `media` | The interesting failure is the object store, which the network model already covers in front of the call; the slice itself is a pass-through. |
-| `audit` | Append-only. There is no state to get wrong. |
-| `passkeys` | The state that matters lives in the browser authenticator. A simulation without a real WebAuthn ceremony would test the mock. |
-| `profile`, `system` | Read and render paths. The property suites cover their parsing; there is no transition to replay. |
-| `users` | The risky part is the authorization boundary (who may grant which role), tested directly in `platform/authz` and the users handler tests. A simulation would spend most of its code building a fixture for a single guard. |
+| Slice               | Why not                                                                                                                                                                                                                    |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `media`             | The interesting failure is the object store, which the network model already covers in front of the call; the slice itself is a pass-through.                                                                              |
+| `audit`             | Append-only. There is no state to get wrong.                                                                                                                                                                               |
+| `passkeys`          | The state that matters lives in the browser authenticator. A simulation without a real WebAuthn ceremony would test the mock.                                                                                              |
+| `profile`, `system` | Read and render paths. The property suites cover their parsing; there is no transition to replay.                                                                                                                          |
+| `users`             | The risky part is the authorization boundary (who may grant which role), tested directly in `platform/authz` and the users handler tests. A simulation would spend most of its code building a fixture for a single guard. |
 
 # Revision
 
@@ -545,20 +545,20 @@ The interface rules, when designing a flow:
 
 The psychology catalogue:
 
-| Note | Use | Example |
-|---|---|---|
-| Smart default | Most users never change it | `timeout_ms = 5_000`; CLI runs with no flags |
-| Goal gradient | Show progress, start easy | `Step 2 of 3`; first run succeeds with one command |
-| Reciprocity | Give value before asking | Show the result before asking for an account |
-| Endowment / IKEA | Let the user shape the outcome | Pre-filled template, project named by the user |
-| Loss aversion | Name what a destructive action destroys | `Delete 42 files? This cannot be undone.` |
-| Contrast | One option stands out | One primary button, the rest secondary |
-| Hick's law | Few options up front | Common commands in `--help`, the rest in `--help-all` |
-| Jakob's law | Follow what is already known | `Ctrl+C` cancels; `-h` shows help |
-| Peak-end | Design the success moment | `Done. 3 files created.` |
-| Zeigarnik | Preserve interrupted work | `Resume from step 3?` |
-| Cognitive load | One decision per step | One question per screen |
-| Fitts's law | Frequent actions are big, near, short | Primary button in thumb reach; `ls`, not `list-directory-contents` |
+| Note             | Use                                     | Example                                                            |
+| ---------------- | --------------------------------------- | ------------------------------------------------------------------ |
+| Smart default    | Most users never change it              | `timeout_ms = 5_000`; CLI runs with no flags                       |
+| Goal gradient    | Show progress, start easy               | `Step 2 of 3`; first run succeeds with one command                 |
+| Reciprocity      | Give value before asking                | Show the result before asking for an account                       |
+| Endowment / IKEA | Let the user shape the outcome          | Pre-filled template, project named by the user                     |
+| Loss aversion    | Name what a destructive action destroys | `Delete 42 files? This cannot be undone.`                          |
+| Contrast         | One option stands out                   | One primary button, the rest secondary                             |
+| Hick's law       | Few options up front                    | Common commands in `--help`, the rest in `--help-all`              |
+| Jakob's law      | Follow what is already known            | `Ctrl+C` cancels; `-h` shows help                                  |
+| Peak-end         | Design the success moment               | `Done. 3 files created.`                                           |
+| Zeigarnik        | Preserve interrupted work               | `Resume from step 3?`                                              |
+| Cognitive load   | One decision per step                   | One question per screen                                            |
+| Fitts's law      | Frequent actions are big, near, short   | Primary button in thumb reach; `ls`, not `list-directory-contents` |
 
 Reciprocity is the one to watch. "Show value before asking for an account" is one
 edit away from a dark pattern; if the value is fabricated to create obligation,

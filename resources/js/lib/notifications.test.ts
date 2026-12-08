@@ -147,11 +147,7 @@ describe("notification feed", () => {
       await gate;
       return schema.parse({ notifications: [], unread: 0, next_cursor: "" });
     };
-    const guarded = useNotificationFeed({
-      csrfToken: () => "token",
-      initial: { nextCursor: "cursor-1" },
-      request,
-    });
+    const guarded = useNotificationFeed({ csrfToken: () => "token", initial: { nextCursor: "cursor-1" }, request });
 
     const first = guarded.loadMore();
     const second = guarded.loadMore();

@@ -11,16 +11,7 @@ import { passkeysPageSchema } from "./passkeys";
 import { preferencesPageSchema, profilePageSchema, securityPageSchema } from "./profile";
 import { usersPageSchema } from "./users";
 
-const page = {
-  page: 1,
-  per_page: 5,
-  total: 1,
-  total_pages: 1,
-  from: 1,
-  to: 1,
-  has_prev: false,
-  has_next: false,
-};
+const page = { page: 1, per_page: 5, total: 1, total_pages: 1, from: 1, to: 1, has_prev: false, has_next: false };
 
 describe("page prop contracts", () => {
   test("parses the list pages", () => {

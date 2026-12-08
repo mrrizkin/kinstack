@@ -53,9 +53,5 @@ export const securityPageSchema = z.looseObject({
 });
 export type SecurityPageProps = z.infer<typeof securityPageSchema>;
 
-export const themeOptionSchema = z.object({
-  label: z.string(),
-  value: themePreferenceSchema,
-  icon: z.string(),
-});
+export const themeOptionSchema = z.object({ label: z.string(), value: themePreferenceSchema, icon: z.string() });
 export type ThemeOption = z.infer<typeof themeOptionSchema>;

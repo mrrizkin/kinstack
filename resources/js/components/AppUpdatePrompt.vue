@@ -35,18 +35,8 @@ watch(
       close: { size: "sm" },
       silent: true,
       actions: [
-        {
-          label: t("shell.pwa.reload"),
-          color: "primary",
-          size: "xs",
-          onClick: () => void updateServiceWorker(true),
-        },
-        {
-          label: t("shell.pwa.later"),
-          variant: "ghost",
-          color: "neutral",
-          size: "xs",
-        },
+        { label: t("shell.pwa.reload"), color: "primary", size: "xs", onClick: () => void updateServiceWorker(true) },
+        { label: t("shell.pwa.later"), variant: "ghost", color: "neutral", size: "xs" },
       ],
     });
   },

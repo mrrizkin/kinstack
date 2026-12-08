@@ -25,18 +25,9 @@ export default defineConfig({
     vue(),
     ui({
       router: "inertia",
-      icon: {
-        clientBundle: {
-          scan: {
-            globInclude: ["resources/js/**/*.{vue,ts}", "vite.config.ts"],
-          },
-        },
-      },
+      icon: { clientBundle: { scan: { globInclude: ["resources/js/**/*.{vue,ts}", "vite.config.ts"] } } },
       ui: {
-        colors: {
-          primary: "fuchsia",
-          neutral: "neutral",
-        },
+        colors: { primary: "fuchsia", neutral: "neutral" },
         // Every value references the registry; Nuxt UI validates these keys.
         icons: {
           arrowDown: icons.arrowDown,
@@ -144,19 +135,10 @@ export default defineConfig({
     maizzle({
       root: "resources/js/emails",
       content: ["*.vue"],
-      output: {
-        path: "assets/emails/dist",
-        extension: "html",
-      },
-      server: {
-        port: 3001,
-      },
+      output: { path: "assets/emails/dist", extension: "html" },
+      server: { port: 3001 },
     }),
     vueDevTools(),
   ],
-  resolve: {
-    alias: {
-      "@": fileURLToPath(new URL("./resources/js", import.meta.url)),
-    },
-  },
+  resolve: { alias: { "@": fileURLToPath(new URL("./resources/js", import.meta.url)) } },
 });
